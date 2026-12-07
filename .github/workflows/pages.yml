@@ -15,7 +15,6 @@ jobs:
           python3 scripts/build_site.py --out "$RUNNER_TEMP/root-site"
           python3 scripts/build_site.py --out "$RUNNER_TEMP/project-site" --base /vladi-web
   publish:
-    if: github.event_name == 'workflow_dispatch'
     needs: validate
     runs-on: ubuntu-latest
     permissions:
