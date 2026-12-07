@@ -183,7 +183,7 @@ const labels = {
     const cloud = ['en','fi','sv','nb','da','et','lv','lt','ru','fr','es','it','de','pl'].includes(selected) ? selected : 'en';
     document.querySelectorAll('.guide-footer a, .guide-brand, .guide-home').forEach(a => {
       const url = new URL(a.href);
-      url.searchParams.set('lang', url.pathname === '/tarkastus/manual/' ? (cloud === 'nb' ? 'no' : cloud) : (url.pathname === '/tarkastus/' && selected === 'nb' ? 'no' : selected));
+      url.searchParams.set('lang', url.pathname === '/vladi-web/tarkastus/manual/' ? (cloud === 'nb' ? 'no' : cloud) : (url.pathname === '/vladi-web/tarkastus/' && selected === 'nb' ? 'no' : selected));
       a.href = url.href;
     });
     try { localStorage.setItem('tarkastus-pro-language', selected); } catch {}
