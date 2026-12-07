@@ -1,0 +1,434 @@
+<!doctype html>
+<!-- Adapted from the existing VLADI website, 8B stonemason template (MIT). Original: https://8b.com/templates/bankermark/ -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VLADI — Construction &amp; Digital Solutions</title><meta name="description" content="Tarkastus Suite: professional construction apps and certified construction services."><meta property="og:title" content="VLADI — Tarkastus Suite"><meta property="og:type" content="website"><meta name="theme-color" content="#0e100e">
+<style>
+/* latin-ext */
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(assets/fonts/hostgrotesk-9b00d088.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(assets/fonts/hostgrotesk-a0e7a952.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 250 750;
+  font-display: swap;
+  src: url(assets/fonts/sourceserif4-58884276.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 250 750;
+  font-display: swap;
+  src: url(assets/fonts/sourceserif4-c79eeecf.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 250 750;
+  font-display: swap;
+  src: url(assets/fonts/sourceserif4-2ac0aa2a.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 250 750;
+  font-display: swap;
+  src: url(assets/fonts/sourceserif4-d01f7499.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 250 750;
+  font-display: swap;
+  src: url(assets/fonts/sourceserif4-a90e9628.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 250 750;
+  font-display: swap;
+  src: url(assets/fonts/sourceserif4-10151fe3.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style data-8b-part="layers">@layer tokens, base, atoms, layout, sections, scenes;</style>
+<style data-8b-part="tokens">
+@layer tokens {
+:root {
+  --color-1: #e7e7e5;
+  --color-2: #151614;
+  --color-3: #0e100e;
+  --color-4: #d9dcc4;
+  --color-5: #555753;
+  --color-6: #a2a69d;
+  --color-7: #fafaf8;
+  --color-8: #b39a7f;
+  --font-1: "Host Grotesk", "Host Grotesk Fallback", Arial, sans-serif;
+  --font-2: "Source Serif 4", "Source Serif 4 Fallback", Georgia, serif;
+  --radius-1: 28px;
+  --radius-2: 18px;
+  --radius-3: 999px;
+  --shadow-1: 0 24px 60px -28px rgb(14 16 14 / .45);
+  --space-1: 10px;
+  --space-2: clamp(20px, 4vw, 56px);
+}
+}
+</style>
+<style data-8b-part="base">
+@font-face { font-family: "Host Grotesk Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"); font-weight: 550 799; size-adjust: 93.4%; ascent-override: 109.2%; descent-override: 34.3%; line-gap-override: 0%; }
+@font-face { font-family: "Host Grotesk Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"); font-weight: 100 549; size-adjust: 104.6%; ascent-override: 97.6%; descent-override: 30.6%; line-gap-override: 0%; }
+@font-face { font-family: "Source Serif 4 Fallback"; src: local("Georgia Bold"), local("Georgia-Bold"); font-weight: 550 1000; size-adjust: 78.4%; ascent-override: 132.6%; descent-override: 43.4%; line-gap-override: 0%; }
+@font-face { font-family: "Source Serif 4 Fallback"; src: local("Georgia"); font-weight: 100 549; size-adjust: 91.7%; ascent-override: 113.5%; descent-override: 37.1%; line-gap-override: 0%; }
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-smooth iframe { pointer-events: none; }
+  body {
+    margin: 0; background: var(--color-3); color: var(--color-2);
+    font-family: var(--font-1); font-size: 1.0625rem; font-weight: 400; line-height: 1.55;
+    letter-spacing: 0; text-transform: none; font-style: normal;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { display: block; }
+  section, footer { overflow-x: clip; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+</style>
+<style data-8b-part="system">
+@layer atoms {
+.m-text { font-family: var(--font-1); font-size: 1.0625rem; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
+.m-text-2 { font-family: var(--font-1); font-size: clamp(2.25rem, 5.4vw, 4.6rem); font-weight: 560; line-height: .98; letter-spacing: -.045em; text-transform: none; font-style: normal; }
+.m-text-3 { font-family: var(--font-1); font-size: .9375rem; font-weight: 700; line-height: 1.02; letter-spacing: -.01em; text-transform: uppercase; font-style: normal; }
+.m-text-4 { font-family: var(--font-1); font-size: .8125rem; font-weight: 500; line-height: 1.3; letter-spacing: 0; text-transform: none; font-style: normal; }
+.m-text-5 { font-family: var(--font-1); font-size: clamp(1.1875rem, 1.6vw, 1.4375rem); font-weight: 420; line-height: 1.32; letter-spacing: -.012em; text-transform: none; font-style: normal; }
+.m-text-6 { font-family: var(--font-2); font-size: clamp(2.5rem, 7vw, 6.5rem); font-weight: 600; line-height: 1; letter-spacing: .06em; text-transform: uppercase; font-style: normal; }
+.m-text-7 { font-family: var(--font-2); font-size: clamp(1.375rem, 2.1vw, 1.875rem); font-weight: 420; line-height: 1.22; letter-spacing: -.01em; text-transform: none; font-style: normal; }
+.m-text-8 { font-family: var(--font-1); font-size: 7rem; font-weight: 560; line-height: .9; letter-spacing: -.055em; text-transform: none; font-style: normal; }
+
+.m-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 48px; padding: 0 1.5em; border: 0; border-radius: var(--radius-3); overflow: hidden; isolation: isolate;
+  background: var(--color-2); color: var(--color-1); cursor: pointer;
+  font-family: var(--font-1); font-size: .9375rem; font-weight: 600; line-height: 1; letter-spacing: -.005em; text-transform: none; font-style: normal;
+  transition: color .45s cubic-bezier(.7,0,.2,1);
+}
+.m-btn::before, .m-btn::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-4);
+  transition: transform .5s cubic-bezier(.7,0,.2,1);
+}
+.m-btn::before { clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%); transform: translate(-70%, -30%); }
+.m-btn::after { clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); transform: translate(70%, 30%); }
+.m-btn__label { position: relative; }
+.m-btn:focus-visible { outline-color: var(--color-2); }
+@media (hover: hover) {
+  .m-btn:hover { color: var(--color-2); }
+  .m-btn:hover::before, .m-btn:hover::after { transform: translate(0, 0); }
+}
+.m-btn-2 {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 48px; padding: 0 1.5em; border: 0; border-radius: var(--radius-3); overflow: hidden; isolation: isolate;
+  background: var(--color-4); color: var(--color-2); cursor: pointer;
+  font-family: var(--font-1); font-size: .9375rem; font-weight: 600; line-height: 1; letter-spacing: -.005em; text-transform: none; font-style: normal;
+  transition: color .45s cubic-bezier(.7,0,.2,1);
+}
+.m-btn-2::before, .m-btn-2::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-7);
+  transition: transform .5s cubic-bezier(.7,0,.2,1);
+}
+.m-btn-2::before { clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%); transform: translate(-70%, -30%); }
+.m-btn-2::after { clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); transform: translate(70%, 30%); }
+.m-btn-2__label { position: relative; }
+.m-btn-2:focus-visible { outline-color: var(--color-4); }
+@media (hover: hover) {
+  .m-btn-2:hover::before, .m-btn-2:hover::after { transform: translate(0, 0); }
+}
+.m-link {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px;
+  font-family: var(--font-1); font-size: .9375rem; font-weight: 600; line-height: 1.2; letter-spacing: -.005em; text-transform: none; font-style: normal;
+}
+.m-link__label { position: relative; padding-bottom: 3px; }
+.m-link__label::before, .m-link__label::after {
+  content: ""; position: absolute; bottom: 0; width: 50%; height: 1.5px; background: currentColor;
+  transition: transform .45s cubic-bezier(.7,0,.2,1);
+}
+.m-link__label::before { left: 0; transform-origin: 0 50%; }
+.m-link__label::after { right: 0; transform-origin: 100% 50%; }
+@media (hover: hover) {
+  .m-link:hover .m-link__label::before { transform: translateX(-6px) scaleX(.7); }
+  .m-link:hover .m-link__label::after { transform: translateX(6px) scaleX(.7); }
+}
+.m-icon-btn {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; padding: 0; border: 0; border-radius: 50%;
+  background: var(--color-2); color: var(--color-1); cursor: pointer;
+  transition: background-color .35s ease, color .35s ease;
+}
+.m-icon-btn__icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; transition: transform .5s cubic-bezier(.7,0,.2,1); }
+@media (hover: hover) {
+  .m-icon-btn:hover .m-icon-btn__icon, a:hover > .m-icon-btn .m-icon-btn__icon { transform: rotate(90deg); }
+}
+.m-badge {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 0 .9em; border-radius: var(--radius-3);
+  background: color-mix(in srgb, var(--color-7) 82%, transparent); color: var(--color-2);
+  font-family: var(--font-1); font-size: .75rem; font-weight: 500; line-height: 1; letter-spacing: 0; text-transform: none; font-style: normal;
+}
+.m-surface {
+  position: relative; border-radius: var(--radius-2); color: var(--color-2);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-7) 66%, transparent) 0%, color-mix(in srgb, var(--color-7) 30%, transparent) 55%, color-mix(in srgb, var(--color-1) 22%, transparent) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15); backdrop-filter: blur(22px) saturate(1.15);
+  box-shadow: var(--shadow-1);
+}
+.m-mark { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: square; stroke-linejoin: miter; }
+.m-field {
+  width: 100%; min-height: 48px; padding: .7em 1em; border: 1px solid color-mix(in srgb, var(--color-2) 30%, transparent); border-radius: 14px;
+  background: color-mix(in srgb, var(--color-7) 70%, transparent); color: var(--color-2);
+  font-family: var(--font-1); font-size: 1rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; font-style: normal;
+}
+.m-field:focus-visible { outline: 2px solid var(--color-2); outline-offset: 2px; }
+}
+</style>
+<style data-8b-part="layout">
+@layer layout {
+  .l-panel { margin: 0 var(--space-1); border-radius: var(--radius-1); background: var(--color-1); color: var(--color-2); }
+  .l-wrap { width: min(100% - 2 * var(--space-2), 1240px); margin-inline: auto; }
+}
+</style>
+<style data-8b-part="section:navigation">
+@layer sections {
+  #navigation { position: fixed; z-index: 50; top: var(--space-1); left: var(--space-1); right: var(--space-1); pointer-events: none; transition: transform .6s cubic-bezier(.7,0,.2,1); }
+  #navigation[data-hidden] { transform: translateY(calc(-100% - 2 * var(--space-1))); }
+  #navigation .nav-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 14px clamp(14px, 3.4vw, 46px); }
+  #navigation .nav-bar > * { pointer-events: auto; }
+  #navigation .nav-logo { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px 0 6px; border-radius: var(--radius-3); background: var(--color-1); color: var(--color-2); }
+  #navigation .nav-logo .m-mark { width: 30px; height: 30px; stroke-width: 3.6; transition: transform .8s cubic-bezier(.7,0,.2,1); }
+  #navigation .nav-logo__name { font-weight: 600; font-size: .9375rem; letter-spacing: -.02em; }
+  #navigation .nav-pill { display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--radius-3); background: var(--color-2); color: var(--color-1); }
+  #navigation .nav-menu { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 13px; border: 0; border-radius: var(--radius-3); background: var(--color-4); color: var(--color-2); cursor: pointer; }
+  #navigation .nav-menu svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.8; fill: none; transition: transform .5s cubic-bezier(.7,0,.2,1); }
+  #navigation .nav-book { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 16px 0 12px; border-radius: var(--radius-3); }
+  #navigation .nav-book::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-4); }
+  #navigation .nav-book__label { position: relative; }
+  #navigation .nav-book__label::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 50% 50%; transition: transform .45s cubic-bezier(.7,0,.2,1); }
+  #navigation .nav-call { justify-self: end; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 16px 4px 5px; border: 1px solid color-mix(in srgb, var(--color-2) 45%, transparent); border-radius: var(--radius-3); background: var(--color-1); color: var(--color-2); }
+  #navigation .nav-call .m-icon-btn { width: 32px; height: 32px; }
+  #navigation :focus-visible { outline-color: var(--color-2); }
+  #navigation .nav-logo:focus-visible, #navigation .nav-call:focus-visible { outline-offset: -5px; }
+  #navigation .nav-pill :focus-visible { outline-color: var(--color-4); }
+  @media (hover: hover) {
+    #navigation .nav-logo:hover .m-mark { transform: rotate(90deg); }
+    #navigation .nav-menu:hover svg { transform: rotate(90deg); }
+    #navigation .nav-book:hover .nav-book__label::after { transform: scaleX(1); }
+  }
+  @media (max-width: 760px) {
+    #navigation .nav-bar { grid-template-columns: auto 1fr auto; padding: 10px 10px; gap: 8px; }
+    #navigation .nav-pill { justify-self: center; }
+    #navigation .nav-logo { padding: 0 6px; }
+    #navigation .nav-logo__name, #navigation .nav-call__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    #navigation .nav-call { padding: 5px; }
+    #navigation .nav-menu { padding: 0 12px 0 11px; }
+    #navigation .nav-book { padding: 0 12px 0 10px; }
+  }
+  /* overlay menu */
+  #navigation .nav-overlay { position: fixed; inset: 0; z-index: 60; display: grid; align-content: center; padding: 90px clamp(24px, 6vw, 90px) 40px; background: var(--color-3); color: var(--color-1); pointer-events: auto; overflow-y: auto; }
+  #navigation .nav-overlay[hidden] { display: none; }
+  #navigation .nav-overlay__close { position: absolute; top: 22px; right: 22px; width: 44px; height: 44px; background: var(--color-4); color: var(--color-2); }
+  #navigation .nav-overlay__close:focus-visible { outline-color: var(--color-4); }
+  #navigation .nav-overlay__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 5vw, 80px); max-width: 1100px; }
+  #navigation .nav-overlay__list a { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-6) 40%, transparent); font-size: clamp(1.5rem, 3.4vw, 2.75rem); font-weight: 560; letter-spacing: -.04em; line-height: 1.1; }
+  #navigation .nav-overlay__list a:focus-visible { outline-color: var(--color-4); }
+  #navigation .nav-overlay__list .m-text-4 { color: var(--color-6); }
+  @media (hover: hover) { #navigation .nav-overlay__list a:hover { color: var(--color-4); } }
+  @media (max-width: 640px) { #navigation .nav-overlay__list { grid-template-columns: 1fr; } }
+}
+</style>
+<style data-8b-part="section:opening">
+@layer sections {
+  #opening { position: relative; background: var(--color-3); color: var(--color-1); }
+  #opening .op-stage { position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 560px; }
+  #opening .op-panel { position: absolute; inset: var(--space-1); overflow: hidden; border-radius: var(--radius-1); background: var(--color-1); }
+  #opening .op-rock { --op-rw: min(132vw, 1760px); position: absolute; left: 50%; top: calc(36svh - var(--op-rw) * .18); width: var(--op-rw); margin-left: calc(var(--op-rw) * -.56); aspect-ratio: 3 / 2; }
+  #opening .op-rock img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; filter: brightness(1.2) contrast(1.15); -webkit-mask-image: radial-gradient(40% 50% at 56% 52%, var(--color-2) 60%, transparent 100%); mask-image: radial-gradient(40% 50% at 56% 52%, var(--color-2) 60%, transparent 100%); }
+  #opening .op-head { position: absolute; left: 0; right: 0; top: clamp(96px, 15.5svh, 150px); display: grid; justify-items: center; gap: 14px; color: var(--color-2); text-align: center; pointer-events: none; }
+  #opening .op-word { font-size: min(9.4vw, 9.6rem, (min(100vw, 1600px) - 140px) / (var(--len) * .56)); white-space: nowrap; }
+  #opening .op-word span { display: inline-block; }
+  #opening .op-sub { color: var(--color-5); }
+  #opening .op-panes { position: absolute; inset: 0; }
+  #opening .op-pane { position: absolute; width: clamp(150px, 18.5vw, 260px); height: clamp(250px, 41svh, 380px); }
+  #opening .op-pane:nth-child(1) { left: 20.5%; top: 47%; }
+  #opening .op-pane:nth-child(2) { left: 40%; top: 39.5%; width: clamp(160px, 20.5vw, 290px); height: clamp(270px, 46svh, 420px); }
+  #opening .op-pane:nth-child(3) { left: 62.5%; top: 41%; }
+  #opening .op-pane__in { width: 100%; height: 100%; }
+  #opening .op-pane__glass { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; width: 100%; height: 100%; padding: 20px 16px 28px; text-align: center; transition: background-color .5s ease; }
+  #opening .op-pane__glass .m-mark { width: 40px; height: 40px; }
+  #opening .op-pane__glass .m-text-3 { max-width: 13ch; }
+  #opening .op-pane__glass:focus-visible { outline-color: var(--color-2); outline-offset: 4px; }
+  @media (hover: hover) {
+    #opening .op-pane__glass:hover { background-color: color-mix(in srgb, var(--color-7) 38%, transparent); }
+  }
+  /* second screen */
+  #opening .op-two { position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: clamp(90px, 14svh, 140px) clamp(20px, 6vw, 96px) clamp(48px, 8svh, 90px); }
+  #opening .op-two__text { display: grid; gap: 26px; max-width: 620px; }
+  #opening .op-two__title { font-size: clamp(2.4rem, 5vw, 4.4rem); }
+  #opening .op-two__lead { color: var(--color-6); max-width: 34em; }
+  #opening .op-two__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+  #opening .op-two__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--color-6) 40%, transparent); color: var(--color-6); }
+  #opening .op-two__facts .m-mark { width: 26px; height: 26px; margin-bottom: 10px; color: var(--color-8); stroke-width: 3.6; }
+  #opening .op-slab { position: relative; justify-self: center; width: min(100%, 600px); aspect-ratio: 4 / 3; }
+  #opening .op-slab img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: lighten; -webkit-mask-image: radial-gradient(56% 56% at 50% 50%, var(--color-2) 62%, transparent 100%); mask-image: radial-gradient(56% 56% at 50% 50%, var(--color-2) 62%, transparent 100%); }
+  @media (max-width: 760px) {
+    #opening .op-stage { min-height: 600px; }
+    #opening .op-head { top: clamp(92px, 14svh, 130px); }
+    #opening .op-word { font-size: calc((100vw - 44px) / (var(--len) * .56)); }
+    #opening .op-rock { --op-rw: 236vw; top: calc(40svh - var(--op-rw) * .18); }
+    #opening .op-pane { width: 29.5vw; height: clamp(190px, 30svh, 260px); }
+    #opening .op-pane:nth-child(1) { left: 3.5%; top: 52%; }
+    #opening .op-pane:nth-child(2) { left: 35%; top: 45%; width: 30vw; height: clamp(205px, 33svh, 280px); }
+    #opening .op-pane:nth-child(3) { left: 67%; top: 49%; }
+    #opening .op-pane__glass { padding: 12px 6px 16px; border-radius: 14px; }
+    #opening .op-pane__glass .m-badge { padding: 0 .6em; font-size: .6875rem; }
+    #opening .op-pane__glass .m-mark { width: 30px; height: 30px; }
+    #opening .op-pane__glass .m-text-3 { font-size: .6875rem; }
+    #opening .op-two { grid-template-columns: 1fr; padding-top: 96px; align-content: center; }
+    #opening .op-two__facts { grid-template-columns: 1fr; gap: 10px; }
+    #opening .op-two__facts li { display: flex; align-items: center; gap: 12px; }
+    #opening .op-two__facts .m-mark { margin: 0; }
+    #opening .op-slab { order: -1; width: 86%; }
+  }
+  /* intro and loops */
+  @media (prefers-reduced-motion: no-preference) {
+    #opening .op-head { animation: op-rise 1s cubic-bezier(.2,.75,.15,1) backwards; }
+    #opening .op-rock img { animation: op-settle 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
+    #opening .op-pane__in { animation: op-lift 1s cubic-bezier(.2,.75,.15,1) backwards; }
+    #opening .op-pane:nth-child(2) .op-pane__in { animation-delay: .08s; }
+    #opening .op-pane:nth-child(3) .op-pane__in { animation-delay: .16s; }
+    #opening .op-pane__glass { animation: op-float 5.4s ease-in-out infinite; }
+    #opening .op-pane:nth-child(2) .op-pane__glass { animation-duration: 6.2s; animation-delay: -2.1s; }
+    #opening .op-pane:nth-child(3) .op-pane__glass { animation-duration: 4.9s; animation-delay: -3.6s; }
+    #opening .op-pane__glass[data-idle] { animation-play-state: paused; }
+  }
+  @keyframes op-rise { from { transform: translateY(.45em); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0 0 -20% 0); } }
+  @keyframes op-settle { from { transform: scale(1.07) translateY(2%); } to { transform: none; } }
+  @keyframes op-lift { from { transform: translateY(70px); } to { transform: none; } }
+  @keyframes op-float { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0, -30px, 0) rotate(-1.4deg); } }
+}
+</style>
+<style data-8b-part="section:trades">
+@layer sections {
+  #trades { margin-top: var(--space-1); padding: clamp(80px, 12vw, 150px) 0 clamp(60px, 9vw, 120px); }
+  #trades .tr-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 24px 48px; margin-bottom: clamp(36px, 6vw, 72px); }
+  #trades .tr-head .m-text-5 { color: var(--color-5); max-width: 30em; }
+  #trades .tr-list { display: grid; gap: clamp(18px, 3vw, 28px); width: min(100% - 2 * var(--space-2), 1240px); margin-inline: auto; }
+  #trades .tr-panel { --tr-i: 0; }
+  #trades .tr-panel:nth-child(2) { --tr-i: 1; }
+  #trades .tr-panel:nth-child(n+3) { --tr-i: 2; }
+  #trades .tr-card { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); min-height: min(76svh, 640px); overflow: hidden; border-radius: var(--radius-2); background: var(--color-7); box-shadow: var(--shadow-1); transform-origin: 50% 0; }
+  #trades .tr-photo { position: relative; min-height: 300px; }
+  #trades .tr-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #trades .tr-photo .m-badge { position: absolute; left: 18px; top: 18px; }
+  #trades .tr-body { display: grid; align-content: space-between; gap: 28px; padding: clamp(24px, 3.4vw, 48px); }
+  #trades .tr-name { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+  #trades .tr-body .m-text { color: var(--color-5); max-width: 34em; margin-top: 16px; }
+  #trades .tr-jobs { display: grid; gap: 0; border-top: 1px solid color-mix(in srgb, var(--color-2) 18%, transparent); }
+  #trades .tr-jobs li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-2) 18%, transparent); }
+  #trades .tr-jobs .m-mark { width: 16px; height: 16px; stroke-width: 4; flex: none; }
+  @media (max-width: 760px) {
+    #trades .tr-head { grid-template-columns: 1fr; }
+    #trades .tr-card { grid-template-columns: 1fr; grid-template-rows: 21svh auto; min-height: 0; }
+    #trades .tr-photo { min-height: 0; }
+    #trades .tr-body { padding: 18px 18px 14px; gap: 14px; }
+    #trades .tr-body .m-text { margin-top: 10px; font-size: 1rem; line-height: 1.45; }
+    #trades .tr-name { font-size: 1.75rem; }
+    #trades .tr-jobs li { padding: 7px 0; }
+  }
+}
+</style>
+<style data-8b-part="section:footer">
+@layer sections {
+  #footer { margin-bottom: var(--space-1); padding: clamp(40px, 7vw, 90px) 0 28px; }
+  #footer .ft-word { font-size: min(17vw, (min(100vw - 2 * var(--space-2), 1240px) - 24px) / (var(--len) * .56)); white-space: nowrap; }
+  #footer .ft-word span { display: inline-block; }
+  #footer .ft-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: clamp(28px, 5vw, 64px); padding-top: 28px; border-top: 1px solid color-mix(in srgb, var(--color-2) 22%, transparent); }
+  #footer .ft-grid h3 { margin-bottom: 8px; color: var(--color-5); }
+  #footer .ft-grid li { margin: 2px 0; }
+  #footer .ft-mark { width: 54px; height: 54px; margin-bottom: 16px; color: var(--color-2); }
+  #footer .ft-note { margin-top: 36px; color: var(--color-5); }
+  #footer .m-link { min-height: 32px; font-weight: 500; }
+  @media (max-width: 760px) {
+    #footer .ft-grid { grid-template-columns: 1fr 1fr; }
+    #footer .ft-grid > :nth-child(-n+2) { grid-column: 1 / -1; }
+  }
+}
+</style>
+<style>
+#navigation .nav-bar {grid-template-columns: auto 1fr auto; background:#0e100ee6; border-radius:999px; backdrop-filter:blur(16px);padding:10px 18px}
+#navigation .nav-pill {justify-self:center}#navigation .nav-logo{padding:5px 15px}#navigation .nav-logo__name{display:inline;position:static;width:auto;height:auto;clip-path:none}
+.lang {max-width:160px;min-width:0;background:var(--color-1);border:0;border-radius:999px;padding:12px;color:var(--color-2)}
+#opening .op-two{min-height: min(840px,100svh);padding-top:120px}
+#opening .op-slab {aspect-ratio: auto;width:100%;max-width:680px;}
+#opening .op-slab img {height:auto;object-fit:contain;mix-blend-mode:normal;mask-image:none;-webkit-mask-image:none;border-radius:var(--radius-1);}
+#opening .op-two__facts {grid-template-columns:repeat(3,1fr)}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.13em;color:var(--color-4);font-weight:600}
+#trades .tr-card{min-height:0;grid-template-columns:1fr 1fr}
+#trades .tr-photo{min-height:250px;display:grid;place-items:center;background:#e8e9e5}
+#trades .tr-photo img{position:static;height:auto;max-height:430px;object-fit:contain;width:100%;}
+#trades .tr-body{align-content:center;justify-items:start}
+.product-tag{display:inline-block;border-left:5px solid var(--accent);padding-left:12px;font-weight:600;margin-bottom:12px}
+#projects,#services{padding:clamp(50px,8vw,100px) 0;color:var(--color-1)}
+#projects .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.project{background:#242623;border-radius:var(--radius-2);padding:25px;display:grid;gap:12px;align-content:start}
+.project img{height:180px;width:100%;object-fit:contain;border-radius:12px;background:#ddd}
+#services .service-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+#services img{border-radius:var(--radius-2);width:100%;max-height:400px;object-fit:cover}
+#services p{margin:18px 0;color:var(--color-6)}
+#footer .ft-grid{grid-template-columns:1fr 1fr;margin-top:18px}
+#footer .ft-word{font-size:clamp(3rem,12vw,8rem);letter-spacing:-.05em}
+@media(max-width:760px){#navigation .nav-bar{padding:8px;gap:6px}#navigation .nav-logo{padding:7px 10px}#navigation .nav-pill{gap:0}#navigation .nav-book{padding:0 9px;font-size:.75rem} .lang{width:85px;padding:9px 5px} #opening .op-two{padding-top:110px;min-height:0}#opening .op-slab{order:0;width:100%}#opening .op-two__facts{grid-template-columns:repeat(3,1fr);font-size:.75rem}#trades .tr-card{grid-template-columns:1fr;grid-template-rows:auto auto}#trades .tr-photo{min-height:0}#projects .project-grid,#services .service-grid{grid-template-columns:1fr}#footer .ft-grid{grid-template-columns:1fr} }
+</style></head>
+<body><header id="navigation"><nav class="nav-bar" aria-label="Main"><a class="nav-logo" href="#opening"><span class="nav-logo__name">VLADI</span></a><div class="nav-pill"><a class="nav-book" href="#trades"><span data-t="0">Apps</span></a><a class="nav-book" href="#services"><span data-t="1">Services</span></a></div><select class="lang" id="language" aria-label="Language"><option value="en">🇬🇧 English</option><option value="fi">🇫🇮 Suomi</option><option value="ru">🇷🇺 Русский</option><option value="et">🇪🇪 Eesti</option><option value="sv">🇸🇪 Svenska</option><option value="no">🇳🇴 Norsk</option><option value="da">🇩🇰 Dansk</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="it">🇮🇹 Italiano</option><option value="pl">🇵🇱 Polski</option><option value="lt">🇱🇹 Lietuvių</option><option value="lv">🇱🇻 Latviešu</option><option value="nl">🇳🇱 Nederlands</option><option value="pt">🇵🇹 Português</option><option value="cs">🇨🇿 Čeština</option><option value="sk">🇸🇰 Slovenčina</option><option value="hu">🇭🇺 Magyar</option><option value="ro">🇷🇴 Română</option><option value="bg">🇧🇬 Български</option><option value="hr">🇭🇷 Hrvatski</option><option value="sl">🇸🇮 Slovenščina</option><option value="el">🇬🇷 Ελληνικά</option><option value="uk">🇺🇦 Українська</option></select></nav></header>
+<main><section id="opening"><div class="op-two"><div class="op-two__text"><span class="eyebrow">VLADI · Construction &amp; Digital Solutions</span><h1 class="op-two__title m-text-2" data-t="2">Experience meets technology.</h1><p class="op-two__lead m-text-5" data-t="3">Professional construction tools and practical solutions for everyday life.</p><div class="op-two__actions"><a class="m-btn-2" href="#trades"><span data-t="0">Apps</span> →</a><a class="m-link" href="#services"><span data-t="1">Services</span> →</a></div><ul class="op-two__facts m-text-4"><li>Android</li><li>PDF</li><li>25 languages</li></ul></div><figure class="op-slab"><img src="https://vladvastsenko.github.io/tarkastus-website/english.png" alt="Tarkastus Suite"></figure></div></section>
+<section id="trades" class="l-panel"><div class="tr-head l-wrap"><div><p class="m-text-3">Tarkastus Suite</p><h2 class="m-text-2" data-t="4">Three apps. One suite.</h2></div><p class="m-text-5" data-t="5">Less paperwork. More construction.</p></div><ol class="tr-list">
+<li class="tr-panel"><article class="tr-card"><figure class="tr-photo"><img src="https://vladvastsenko.github.io/tarkastus-website/cloudleft.png" alt="Tarkastus Cloud" loading="lazy"></figure><div class="tr-body"><div><span class="product-tag" style="--accent:#1985d0">Tarkastus</span><h3 class="tr-name m-text-2">Cloud</h3><p class="m-text" data-t="6">Inspection reports, photos and professional PDFs.</p></div><a class="m-btn" href="./tarkastus/#cloud" data-localized><span data-t="9">Explore</span> →</a></div></article></li>
+<li class="tr-panel"><article class="tr-card"><figure class="tr-photo"><img src="https://vladvastsenko.github.io/tarkastus-website/proleft.png" alt="Tarkastus Pro" loading="lazy"></figure><div class="tr-body"><div><span class="product-tag" style="--accent:#efb32b">Tarkastus</span><h3 class="tr-name m-text-2">Pro</h3><p class="m-text" data-t="7">Waterproofing, moisture and firestop inspections.</p></div><a class="m-btn" href="./tarkastus/#pro" data-localized><span data-t="9">Explore</span> →</a></div></article></li>
+<li class="tr-panel"><article class="tr-card"><figure class="tr-photo"><img src="./tarkastus/site/assets/sitelogo.png" alt="Tarkastus Site" loading="lazy"></figure><div class="tr-body"><div><span class="product-tag" style="--accent:#27883c">Tarkastus</span><h3 class="tr-name m-text-2">Site</h3><p class="m-text" data-t="8">Projects, tasks, schedules and cost tracking.</p></div><a class="m-btn" href="./tarkastus/#site-features" data-localized><span data-t="9">Explore</span> →</a></div></article></li>
+</ol><div class="l-wrap" style="padding-top:36px"><a class="m-btn" href="./tarkastus/" data-localized>Tarkastus Suite →</a></div></section>
+<section id="projects"><div class="l-wrap"><h2 class="m-text-2" data-t="10">Other projects</h2><div class="project-grid"><article class="project"><h3 class="m-text-7">RenovateIt</h3><span data-t="11">In development</span><a class="m-link" href="./renovateit/" data-localized><span data-t="9">Explore</span> →</a></article><article class="project"><h3 class="m-text-7">MakeIt</h3><span data-t="11">In development</span><a class="m-link" href="./makeit/" data-localized><span data-t="9">Explore</span> →</a></article><article class="project"><h3 class="m-text-7">MyNest</h3><span data-t="11">In development</span></article></div></div></section>
+<section id="services"><div class="service-grid l-wrap"><div><h2 class="m-text-2" data-t="12">Construction services</h2><p class="m-text-5" data-t="13">Certified wet-room supervision, inspections and advice.</p><a class="m-btn-2" href="./services/" data-service><span data-t="9">Explore</span> →</a></div><img src="./assets/img/hero-kylpyhuone.jpg" alt="Bathroom renovation" loading="lazy"></div></section></main>
+<footer id="footer" class="l-panel"><div class="l-wrap"><p class="ft-word m-text-6">VLADI</p><div class="ft-grid"><div>Construction &amp; Digital Solutions<br><a href="./services/" data-service><span data-t="1">Services</span></a></div><div><a href="./tarkastus/" data-localized>Tarkastus Suite</a><br><a href="./renovateit/" data-localized>RenovateIt</a><br><a href="./makeit/" data-localized>MakeIt</a></div></div><p class="ft-note m-text-4">© VLADI · Design adapted from <a href="https://8b.com/">8B Templates</a></p></div></footer>
+<script>
+const translations={"en":["Apps","Services","Experience meets technology.","Professional construction tools and practical solutions for everyday life.","Three apps. One suite.","Less paperwork. More construction.","Inspection reports, photos and professional PDFs.","Waterproofing, moisture and firestop inspections.","Projects, tasks, schedules and cost tracking.","Explore","Other projects","In development","Construction services","Certified wet-room supervision, inspections and advice."],"fi":["Sovellukset","Palvelut","Kokemus kohtaa teknologian.","Ammattilaisen rakennustyökalut ja käytännöllisiä ratkaisuja arkeen.","Kolme sovellusta. Yksi kokonaisuus.","Vähemmän paperitöitä. Enemmän rakentamista.","Tarkastuspöytäkirjat, kuvat ja ammattimaiset PDF-raportit.","Vedeneristyksen, kosteuden ja palokatkojen tarkastukset.","Kohteet, tehtävät, aikataulut ja kustannusseuranta.","Tutustu","Muut projektit","Kehitteillä","Rakennuspalvelut","Sertifioitu märkätilatöiden valvonta, tarkastukset ja neuvonta."],"ru":["Приложения","Услуги","Опыт встречается с технологиями.","Профессиональные строительные инструменты и практичные решения для повседневной жизни.","Три приложения. Одна система.","Меньше бумаги. Больше строительства.","Протоколы проверок, фотографии и профессиональные PDF.","Контроль гидроизоляции, влажности и противопожарных проходок.","Объекты, задачи, графики и учёт расходов.","Подробнее","Другие проекты","В разработке","Строительные услуги","Сертифицированный контроль работ во влажных помещениях, проверки и консультации."],"et":["Rakendused","Teenused","Kogemus kohtub tehnoloogiaga.","Professionaalsed ehitustööriistad ja praktilised lahendused igapäevaeluks.","Kolm rakendust. Üks tervik.","Vähem paberitööd. Rohkem ehitamist.","Kontrollaktid, fotod ja professionaalsed PDF-id.","Hüdroisolatsiooni, niiskuse ja tuletõkete kontroll.","Objektid, ülesanded, ajakavad ja kulude jälgimine.","Tutvu","Muud projektid","Arendamisel","Ehitusteenused","Sertifitseeritud märgruumide tööde järelevalve, kontroll ja nõustamine."],"sv":["Appar","Tjänster","Erfarenhet möter teknik.","Professionella byggverktyg och praktiska lösningar för vardagen.","Tre appar. En helhet.","Mindre pappersarbete. Mer byggande.","Inspektionsrapporter, foton och professionella PDF-filer.","Kontroll av tätskikt, fukt och brandtätningar.","Projekt, uppgifter, tidplaner och kostnader.","Utforska","Övriga projekt","Under utveckling","Byggtjänster","Certifierad våtrumskontroll, besiktning och rådgivning."],"no":["Apper","Tjenester","Erfaring møter teknologi.","Profesjonelle byggverktøy og praktiske løsninger for hverdagen.","Tre apper. Én helhet.","Mindre papirarbeid. Mer bygging.","Kontrollrapporter, bilder og profesjonelle PDF-er.","Kontroll av membran, fukt og branntetting.","Prosjekter, oppgaver, tidsplaner og kostnader.","Utforsk","Andre prosjekter","Under utvikling","Byggtjenester","Sertifisert våtromskontroll, inspeksjon og rådgivning."],"da":["Apps","Tjenester","Erfaring møder teknologi.","Professionelle byggeværktøjer og praktiske løsninger til hverdagen.","Tre apps. Én helhed.","Mindre papirarbejde. Mere byggeri.","Inspektionsrapporter, fotos og professionelle PDF-filer.","Kontrol af vådrumsmembraner, fugt og brandlukninger.","Projekter, opgaver, tidsplaner og omkostninger.","Udforsk","Andre projekter","Under udvikling","Byggetjenester","Certificeret vådrumstilsyn, inspektion og rådgivning."],"de":["Apps","Leistungen","Erfahrung trifft Technologie.","Professionelle Bauwerkzeuge und praktische Lösungen für den Alltag.","Drei Apps. Ein System.","Weniger Papierkram. Mehr Bauen.","Prüfberichte, Fotos und professionelle PDFs.","Prüfung von Abdichtungen, Feuchte und Brandschutzabschottungen.","Projekte, Aufgaben, Zeitpläne und Kostenkontrolle.","Entdecken","Weitere Projekte","In Entwicklung","Bauleistungen","Zertifizierte Nassraumüberwachung, Prüfungen und Beratung."],"fr":["Applications","Services","L’expérience rencontre la technologie.","Des outils professionnels du bâtiment et des solutions pratiques au quotidien.","Trois applications. Une suite.","Moins de paperasse. Plus de construction.","Rapports d’inspection, photos et PDF professionnels.","Contrôle de l’étanchéité, de l’humidité et des calfeutrements coupe-feu.","Projets, tâches, plannings et suivi des coûts.","Découvrir","Autres projets","En développement","Services du bâtiment","Contrôle certifié des travaux en locaux humides, inspections et conseils."],"es":["Aplicaciones","Servicios","La experiencia se une a la tecnología.","Herramientas profesionales de construcción y soluciones prácticas para el día a día.","Tres aplicaciones. Una suite.","Menos papeleo. Más construcción.","Informes de inspección, fotos y PDF profesionales.","Control de impermeabilización, humedad y sellados cortafuegos.","Proyectos, tareas, plazos y costes.","Descubrir","Otros proyectos","En desarrollo","Servicios de construcción","Supervisión certificada de zonas húmedas, inspecciones y asesoramiento."],"it":["App","Servizi","L’esperienza incontra la tecnologia.","Strumenti professionali per l’edilizia e soluzioni pratiche per la vita quotidiana.","Tre app. Un’unica suite.","Meno burocrazia. Più costruzione.","Rapporti di ispezione, foto e PDF professionali.","Controlli di impermeabilizzazione, umidità e sigillature antincendio.","Progetti, attività, scadenze e costi.","Scopri","Altri progetti","In sviluppo","Servizi edilizi","Supervisione certificata dei locali umidi, ispezioni e consulenza."],"pl":["Aplikacje","Usługi","Doświadczenie spotyka technologię.","Profesjonalne narzędzia budowlane i praktyczne rozwiązania na co dzień.","Trzy aplikacje. Jeden pakiet.","Mniej papierów. Więcej budowania.","Protokoły kontroli, zdjęcia i profesjonalne PDF.","Kontrola hydroizolacji, wilgotności i uszczelnień przeciwpożarowych.","Projekty, zadania, harmonogramy i koszty.","Zobacz","Inne projekty","W przygotowaniu","Usługi budowlane","Certyfikowany nadzór prac w pomieszczeniach mokrych, kontrole i doradztwo."],"lt":["Programėlės","Paslaugos","Patirtis susitinka su technologijomis.","Profesionalūs statybos įrankiai ir praktiški kasdieniai sprendimai.","Trys programėlės. Viena sistema.","Mažiau popierizmo. Daugiau statybų.","Patikrų ataskaitos, nuotraukos ir profesionalūs PDF.","Hidroizoliacijos, drėgmės ir priešgaisrinių sandarinimų patikros.","Projektai, užduotys, grafikai ir išlaidų apskaita.","Sužinoti","Kiti projektai","Kuriama","Statybos paslaugos","Sertifikuota drėgnų patalpų darbų priežiūra, patikros ir konsultacijos."],"lv":["Lietotnes","Pakalpojumi","Pieredze satiekas ar tehnoloģijām.","Profesionāli būvniecības rīki un praktiski ikdienas risinājumi.","Trīs lietotnes. Viena sistēma.","Mazāk papīru. Vairāk būvniecības.","Pārbaužu ziņojumi, fotogrāfijas un profesionāli PDF.","Hidroizolācijas, mitruma un ugunsdrošo blīvējumu pārbaudes.","Projekti, uzdevumi, grafiki un izmaksu uzskaite.","Uzzināt","Citi projekti","Izstrādē","Būvniecības pakalpojumi","Sertificēta mitro telpu darbu uzraudzība, pārbaudes un konsultācijas."],"nl":["Apps","Diensten","Ervaring ontmoet technologie.","Professionele bouwtools en praktische oplossingen voor elke dag.","Drie apps. Eén suite.","Minder papierwerk. Meer bouwen.","Inspectierapporten, foto’s en professionele PDF’s.","Controle van waterdichting, vocht en brandwerende afdichtingen.","Projecten, taken, planningen en kosten.","Ontdek","Andere projecten","In ontwikkeling","Bouwdiensten","Gecertificeerd toezicht op natte ruimten, inspecties en advies."],"pt":["Aplicações","Serviços","A experiência encontra a tecnologia.","Ferramentas profissionais de construção e soluções práticas para o dia a dia.","Três aplicações. Uma suite.","Menos papelada. Mais construção.","Relatórios de inspeção, fotografias e PDF profissionais.","Inspeções de impermeabilização, humidade e selagens corta-fogo.","Projetos, tarefas, prazos e custos.","Explorar","Outros projetos","Em desenvolvimento","Serviços de construção","Supervisão certificada de zonas húmidas, inspeções e aconselhamento."],"cs":["Aplikace","Služby","Zkušenosti se potkávají s technologiemi.","Profesionální stavební nástroje a praktická řešení pro každý den.","Tři aplikace. Jeden celek.","Méně papírování. Více stavění.","Kontrolní protokoly, fotografie a profesionální PDF.","Kontroly hydroizolací, vlhkosti a požárních ucpávek.","Projekty, úkoly, harmonogramy a náklady.","Prozkoumat","Další projekty","Ve vývoji","Stavební služby","Certifikovaný dohled nad mokrými prostory, kontroly a poradenství."],"sk":["Aplikácie","Služby","Skúsenosti sa stretávajú s technológiami.","Profesionálne stavebné nástroje a praktické riešenia na každý deň.","Tri aplikácie. Jeden celok.","Menej papierovania. Viac stavania.","Kontrolné protokoly, fotografie a profesionálne PDF.","Kontroly hydroizolácie, vlhkosti a protipožiarnych upchávok.","Projekty, úlohy, harmonogramy a náklady.","Preskúmať","Ďalšie projekty","Vo vývoji","Stavebné služby","Certifikovaný dohľad nad mokrými priestormi, kontroly a poradenstvo."],"hu":["Alkalmazások","Szolgáltatások","A tapasztalat találkozik a technológiával.","Professzionális építőipari eszközök és praktikus mindennapi megoldások.","Három alkalmazás. Egy rendszer.","Kevesebb papírmunka. Több építés.","Ellenőrzési jegyzőkönyvek, fotók és professzionális PDF-ek.","Vízszigetelés, nedvesség és tűzgátló lezárások ellenőrzése.","Projektek, feladatok, ütemezés és költségek.","Felfedezés","Egyéb projektek","Fejlesztés alatt","Építőipari szolgáltatások","Tanúsított vizeshelyiség-felügyelet, ellenőrzés és tanácsadás."],"ro":["Aplicații","Servicii","Experiența întâlnește tehnologia.","Instrumente profesionale pentru construcții și soluții practice de zi cu zi.","Trei aplicații. Un singur sistem.","Mai puține hârtii. Mai multă construcție.","Rapoarte de inspecție, fotografii și PDF-uri profesionale.","Verificarea hidroizolației, umidității și etanșărilor antifoc.","Proiecte, sarcini, termene și costuri.","Descoperă","Alte proiecte","În dezvoltare","Servicii de construcții","Supraveghere certificată a spațiilor umede, inspecții și consultanță."],"bg":["Приложения","Услуги","Опитът среща технологиите.","Професионални строителни инструменти и практични решения за всеки ден.","Три приложения. Една система.","По-малко документи. Повече строителство.","Доклади от проверки, снимки и професионални PDF файлове.","Контрол на хидроизолация, влажност и противопожарни уплътнения.","Обекти, задачи, графици и разходи.","Разгледай","Други проекти","В разработка","Строителни услуги","Сертифициран надзор на мокри помещения, проверки и консултации."],"hr":["Aplikacije","Usluge","Iskustvo susreće tehnologiju.","Profesionalni građevinski alati i praktična svakodnevna rješenja.","Tri aplikacije. Jedna cjelina.","Manje papirologije. Više gradnje.","Izvješća o pregledima, fotografije i profesionalni PDF-ovi.","Kontrola hidroizolacije, vlage i protupožarnih brtvi.","Projekti, zadaci, rokovi i troškovi.","Istraži","Ostali projekti","U razvoju","Građevinske usluge","Certificirani nadzor mokrih prostora, pregledi i savjetovanje."],"sl":["Aplikacije","Storitve","Izkušnje se srečajo s tehnologijo.","Profesionalna gradbena orodja in praktične vsakodnevne rešitve.","Tri aplikacije. Ena celota.","Manj papirjev. Več gradnje.","Poročila o pregledih, fotografije in profesionalni PDF-ji.","Pregledi hidroizolacije, vlage in požarnih tesnitev.","Projekti, naloge, časovni načrti in stroški.","Razišči","Drugi projekti","V razvoju","Gradbene storitve","Certificiran nadzor mokrih prostorov, pregledi in svetovanje."],"el":["Εφαρμογές","Υπηρεσίες","Η εμπειρία συναντά την τεχνολογία.","Επαγγελματικά εργαλεία κατασκευών και πρακτικές καθημερινές λύσεις.","Τρεις εφαρμογές. Μία σουίτα.","Λιγότερα χαρτιά. Περισσότερες κατασκευές.","Εκθέσεις επιθεώρησης, φωτογραφίες και επαγγελματικά PDF.","Έλεγχοι στεγανοποίησης, υγρασίας και πυροφραγών.","Έργα, εργασίες, χρονοδιαγράμματα και κόστος.","Ανακαλύψτε","Άλλα έργα","Υπό ανάπτυξη","Κατασκευαστικές υπηρεσίες","Πιστοποιημένη επίβλεψη υγρών χώρων, επιθεωρήσεις και συμβουλές."],"uk":["Застосунки","Послуги","Досвід зустрічається з технологіями.","Професійні будівельні інструменти та практичні рішення на щодень.","Три застосунки. Одна система.","Менше паперів. Більше будівництва.","Звіти перевірок, фотографії та професійні PDF.","Контроль гідроізоляції, вологості та протипожежних проходок.","Об’єкти, завдання, графіки та облік витрат.","Докладніше","Інші проєкти","У розробці","Будівельні послуги","Сертифікований нагляд за роботами у вологих приміщеннях, перевірки й консультації."]};
+const picker=document.getElementById('language'),params=new URLSearchParams(location.search);
+function apply(code){if(!Object.hasOwn(translations,code))code='en';const d=translations[code];document.documentElement.lang=code;picker.value=code;document.querySelectorAll('[data-t]').forEach(n=>n.textContent=d[Number(n.dataset.t)]);document.querySelectorAll('[data-localized],[data-service]').forEach(a=>{const url=new URL(a.getAttribute('href'),location.href);url.searchParams.set('lang',a.hasAttribute('data-service')&&!['en','fi','et','ru'].includes(code)?'en':code);a.href=url.href});try{localStorage.setItem('vladi-home-language',code)}catch{}}
+let saved;try{saved=localStorage.getItem('vladi-home-language')}catch{};const browser=navigator.language.toLowerCase().split('-')[0];apply(params.get('lang')||saved||({nb:'no',nn:'no'}[browser]||browser));picker.addEventListener('change',()=>{apply(picker.value);const u=new URL(location.href);u.searchParams.set('lang',picker.value);history.replaceState(null,'',u)});
+</script></body></html>
