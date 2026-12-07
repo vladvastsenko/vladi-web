@@ -1,42 +1,43 @@
-name: Validate and publish VLADI Pages
+name: Validate and prepare VLADI Pages
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: vladi-pages-branch
+  cancel-in-progress: false
 jobs:
-  validate:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate custom domain and project website builds
+        with:
+          fetch-depth: 0
+      - name: Validate root and preview site
         run: |
           python3 scripts/build_site.py --out "$RUNNER_TEMP/root-site"
           python3 scripts/build_site.py --out "$RUNNER_TEMP/project-site" --base /vladi-web
-  publish:
-    needs: validate
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      actions: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        id: pages
-        uses: actions/configure-pages@v5
-      - name: Build site for configured URL
+      - name: Prepare Pages branch
         env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: python3 scripts/build_site.py --out "$RUNNER_TEMP/site" --base "$BASE_PATH"
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ${{ runner.temp }}/site
-      - name: Deploy website
-        id: deployment
-        uses: actions/deploy-pages@v4
+          CUSTOM_DOMAIN: ${{ vars.VLADI_CUSTOM_DOMAIN }}
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/project-site"
+          if [ "$CUSTOM_DOMAIN" = "vladi.fi" ]; then
+            src="$RUNNER_TEMP/root-site"
+            printf '%s\n' "$CUSTOM_DOMAIN" > "$src/CNAME"
+          fi
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/pages-branch" origin/gh-pages
+          cd "$RUNNER_TEMP/pages-branch"
+          rsync -a --delete --exclude='.git' --exclude='.github' "$src/" ./
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish validated VLADI website from ${GITHUB_SHA:0:12}"
+            git push origin HEAD:gh-pages
+          fi
