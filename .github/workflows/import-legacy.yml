@@ -1,0 +1,65 @@
+name: Import existing VLADI website
+on:
+  push:
+    paths:
+      - '.github/workflows/import-legacy.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch pinned original website
+        run: |
+          git clone --quiet https://github.com/vladvastsenko/noviproba.git "$RUNNER_TEMP/legacy"
+          git -C "$RUNNER_TEMP/legacy" checkout --quiet 325e7b57fe55c8918f085e8764337500e3b433f6
+          git clone --quiet https://github.com/vladvastsenko/tarkastus-website.git "$RUNNER_TEMP/graphics"
+          git -C "$RUNNER_TEMP/graphics" checkout --quiet 57303003f793f530d8759626de2753bc5b85c3ed
+      - name: Preserve existing public routes and assets
+        run: |
+          if [ -f .legacy-imported ]; then echo "Already imported"; exit 0; fi
+          rsync -a --exclude='.git' --exclude='.github' --exclude='/CNAME' --exclude='/index.html' --exclude='/README.md' --exclude='/AGENTS.md' --exclude='/indexoriginal.html' --exclude='/stonemason-website-template' "$RUNNER_TEMP/legacy/" ./
+          mkdir -p services assets/tarkastus-brand
+          cp "$RUNNER_TEMP/legacy/index.html" services/index.html
+          cp "$RUNNER_TEMP/graphics/"{english.png,cloudleft.png,proleft.png,cloud-icon.png} assets/tarkastus-brand/
+          cp "$RUNNER_TEMP/graphics/assets/"{pro-icon.webp,promo.webp} assets/tarkastus-brand/
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path('services/index.html')
+          s=p.read_text()
+          s=re.sub(r'(["\x27(])assets/',r'\1../assets/',s)
+          p.write_text(s)
+          p=Path('tarkastus/index.html')
+          s=p.read_text()
+          for name in ('cloud','pro','site'):
+              s=s.replace(f'<article class="card app {name}">',f'<article class="card app {name}" id="{name}">')
+          p.write_text(s)
+          for p in (Path('index.html'),Path('tarkastus/index.html')):
+              s=p.read_text()
+              prefix='./assets/tarkastus-brand/' if p.name=='index.html' and p.parent==Path('.') else '/assets/tarkastus-brand/'
+              s=re.sub(r'https://vladvastsenko\.github\.io/tarkastus-website/(?:assets/)?(english\.png|cloudleft\.png|proleft\.png|cloud-icon\.png|pro-icon\.webp|promo\.webp)',lambda m: prefix+m.group(1),s)
+              p.write_text(s)
+          PY
+          printf '%s\n' 'Original website: 325e7b57fe55c8918f085e8764337500e3b433f6' 'Original graphics: 57303003f793f530d8759626de2753bc5b85c3ed' > .legacy-imported
+          touch .nojekyll
+          test ! -f CNAME
+          test -f tarkastus/delete-account/index.html
+          test -f tarkastus-cloud/privacy/index.html
+          test -f tarkastus-pro/privacy/index.html
+          test -f tarkastus-site/privacy/index.html
+          test -f services/index.html
+          test -f app-ads.txt
+      - name: Commit only to the new repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Import existing app pages, privacy, manuals and construction services"
+            git push origin HEAD:main
+          fi
