@@ -1,0 +1,42 @@
+name: Validate and publish VLADI Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate custom domain and project website builds
+        run: |
+          python3 scripts/build_site.py --out "$RUNNER_TEMP/root-site"
+          python3 scripts/build_site.py --out "$RUNNER_TEMP/project-site" --base /vladi-web
+  publish:
+    if: github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Build site for configured URL
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: python3 scripts/build_site.py --out "$RUNNER_TEMP/site" --base "$BASE_PATH"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
